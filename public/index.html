@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LaundrAI Classifier</title>
+</head>
+<body>
+  <h2>Classify Lost Item</h2>
+  <form id="classifyForm">
+    <input type="text" id="description" placeholder="Enter item description" required />
+    <button type="submit">Classify</button>
+  </form>
+  <p id="result"></p>
+
+  <script>
+    const token = "PASTE_YOUR_JWT_TOKEN_HERE";
+
+    document.getElementById('classifyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const description = document.getElementById('description').value;
+
+      const res = await fetch('http://localhost:3000/api/classify', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ description })
+      });
+
+      const data = await res.json();
+      document.getElementById('result').innerText = data.result || data.error;
+    });
+  </script>
+</body>
+</html>
